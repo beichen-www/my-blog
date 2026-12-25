@@ -1,0 +1,15 @@
+{
+  "name": "my-blog",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node render/server.mjs",
+    "dev": "node netlify/tools/dev.mjs",
+    "build:web": "npm --prefix web run build"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "blog-netlify",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "build": "node tools/build.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  }
+}

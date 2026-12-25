@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: my-blog
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      # 贴你在 Neon / Supabase / Render 拿到的 Postgres 连接串
+      # 免费实例的磁盘是临时的，不配 DATABASE_URL 数据会在重启后丢失
+      - key: DATABASE_URL
+        sync: false
+      - key: BLOG_ADMIN_USER
+        value: admin
+      - key: BLOG_ADMIN_PASSWORD
+        sync: false

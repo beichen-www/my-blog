@@ -1,0 +1,8 @@
+node_modules/
+web/dist/
+netlify-drop/
+netlify-drop.zip
+render/data/
+server/data/
+*.log
+.DS_Store
