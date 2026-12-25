@@ -28,7 +28,7 @@ await build({
   target: 'node20',
   format: 'esm',
   outfile: path.join(fnOut, 'api.mjs'),
-  external: ['node:*', 'pg', '@netlify/blobs'],
+  external: ['node:*', 'pg'],
   banner: { js: '// bundled for Netlify Functions' },
   logLevel: 'warning',
 });
@@ -78,3 +78,4 @@ const size = (dir) =>
 console.log('netlify-drop 已生成');
 console.log('  函数：', path.relative(repo, path.join(fnOut, 'api.mjs')));
 console.log('  总大小：', (size(out) / 1024).toFixed(0), 'KB');
+

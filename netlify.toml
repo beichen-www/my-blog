@@ -1,0 +1,24 @@
+# 根目录配置：Netlify 从 Git 仓库构建时用这份
+# 前端产物 → web/dist；接口 → netlify/functions/api.mjs（Netlify 自己用 esbuild 打包）
+
+[build]
+  command = "npm --prefix web ci && npm --prefix web run build"
+  publish = "web/dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[functions.api]
+  external_node_modules = ["pg"]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
